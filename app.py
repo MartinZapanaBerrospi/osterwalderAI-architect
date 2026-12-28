@@ -8,15 +8,21 @@ Backend principal: FastAPI + LangChain RAG + GPT4All + ChromaDB
 import os
 import sys
 
-log_file = open("D:\\osterwalderAI-architect\\dist\\OsterwalderAI\\debug.txt", "w")
-sys.stdout = log_file
-sys.stderr = log_file
+# El .exe se empaqueta sin consola: ahí no hay stdout y el log va a debug.txt junto al ejecutable
+if sys.stdout is None or sys.stderr is None:
+    log_file = open(
+        os.path.join(os.path.dirname(os.path.abspath(sys.executable)), "debug.txt"),
+        "w", encoding="utf-8",
+    )
+    sys.stdout = sys.stdout or log_file
+    sys.stderr = sys.stderr or log_file
 
 import threading
 import uvicorn
 import re
 import json
 import shutil
+import subprocess
 import traceback
 import uuid
 from datetime import datetime
@@ -255,7 +261,7 @@ CHAT_PROMPT = (
 # ══════════════════════════════════════════════════════════════
 
 def initialize_rag():
-    global vectorstore, retriever, llm_instance
+    global vectorstore, retriever, llm_instance, embeddings
     try:
         if system_status["state"] == "ready":
             return
