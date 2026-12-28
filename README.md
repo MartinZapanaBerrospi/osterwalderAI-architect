@@ -84,3 +84,9 @@ entregables/             Informes y manual del curso
 - **Un documento a la vez.** Subir otro PDF reemplaza al anterior, y ese índice se pierde al cerrar la aplicación.
 - **Factibilidad.** La comparación es un texto redactado por el modelo, no un cálculo financiero ni técnico.
 - **Sin evaluación.** No hay pruebas automáticas ni una medición de la calidad de las respuestas.
+
+## Autor
+
+**Martín Zapana Berrospi** — Estudiante de Ingeniería de Sistemas y Bachiller en Ciencias con mención en Matemática, Universidad Nacional de Ingeniería (UNI).
+
+[Portafolio](https://www.martinzapana.com) · [LinkedIn](https://www.linkedin.com/in/martin-eduardo-zapana-berrospi/) · [GitHub](https://github.com/MartinZapanaBerrospi)
